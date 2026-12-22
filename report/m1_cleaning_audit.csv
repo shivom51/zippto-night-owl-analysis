@@ -1,0 +1,24 @@
+step_order,metric,value,notes
+1,raw_total_rows,340249,Total rows ingested from orders.csv
+2,raw_exact_full_row_duplicates,1133,Rows identical across all 15 raw columns (subset of order_id dups)
+3,raw_utc_stamped_rows_Q11,102224,Raw rows with legacy_pos / trailing Z UTC timestamps (Q11)
+4,raw_ist_stamped_rows,238025,Raw rows with app IST timestamps
+5,raw_city_variants_fixed,102359,Raw rows whose city spelling differed from canonical name
+6,raw_duplicate_order_id_rows_removed_Q10,3702,Total duplicate order_id rows removed across all raw rows (Q10)
+7,dup_removed_delivered,3477,Duplicate rows removed with status = DELIVERED
+8,dup_removed_refunded,123,Duplicate rows removed with status = REFUNDED (-R)
+9,dup_removed_cancelled,102,Duplicate rows removed with status = CANCELLED
+10,dup_removed_test_orders,17,Duplicate rows overlapping with is_test = TRUE
+11,dup_removed_non_test_only,3685,Duplicate order_id rows among non-test orders only
+12,raw_test_order_rows,917,Raw rows flagged is_test = TRUE / C_TEST_QA
+13,deduped_test_order_rows_removed,900,Unique test order rows excluded after dedup
+14,clean_all_rows,335647,"clean.orders_all (deduped, non-test, all 3 statuses)"
+15,clean_delivered_orders_Q1,316981,"clean.orders_delivered (all 16 weeks, Q1)"
+16,clean_refund_rows,10005,clean.refunds (-R negative rows kept for net GMV / refund rate)
+17,clean_cancelled_rows,8661,clean.orders_cancelled (kept out of delivered KPIs)
+18,clean_delivered_null_delivered_min,0,Expected 0
+19,clean_refund_null_delivered_min,10005,All refund rows naturally have NULL delivered_minutes
+20,clean_cancelled_null_delivered_min,8661,All cancelled rows naturally have NULL delivered_minutes
+21,clean_unmapped_cities,0,Expected 0
+22,clean_distinct_cities,4,"Expected 4 (Bengaluru, Mumbai, Gurugram, Hyderabad)"
+23,clean_order_store_city_mismatches,0,Expected 0 (orders.city vs stores.city)

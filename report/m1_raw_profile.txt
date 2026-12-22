@@ -1,0 +1,373 @@
+======================================================================
+TABLE OVERVIEW (raw schema)
+======================================================================
+
+--- raw.orders | shape: 340,249 rows x 15 cols ---
+Columns: ['order_id', 'customer_id', 'store_id', 'rider_id', 'city', 'created_at', 'source_system', 'status', 'gmv', 'discount', 'delivery_fee', 'promo_code', 'promised_minutes', 'delivered_minutes', 'is_test']
+Null counts:
+order_id                  0
+customer_id               0
+store_id                  0
+rider_id                  0
+city                      0
+created_at                0
+source_system             0
+status                    0
+gmv                       0
+discount                  0
+delivery_fee              0
+promo_code           280899
+promised_minutes          0
+delivered_minutes     18921
+is_test                   0
+Exact full-row duplicates: 1,133
+
+--- raw.customers | shape: 42,000 rows x 3 cols ---
+Columns: ['customer_id', 'city', 'signup_date']
+Null counts:
+customer_id    0
+city           0
+signup_date    0
+Exact full-row duplicates: 0
+Sample rows:
+customer_id      city signup_date
+    C000000 Bengaluru  2026-04-28
+    C000001    Mumbai  2026-02-14
+    C000002    Mumbai  2026-07-30
+    C000003    Mumbai  2026-06-20
+    C000004    Mumbai  2025-09-30
+  Distinct 'city': {'Bengaluru': 14374, 'Mumbai': 12641, 'Gurugram': 7527, 'Hyderabad': 7458}
+
+--- raw.stores | shape: 28 rows x 3 cols ---
+Columns: ['store_id', 'city', 'night_enabled']
+Null counts:
+store_id         0
+city             0
+night_enabled    0
+Exact full-row duplicates: 0
+ALL rows:
+store_id      city  night_enabled
+  SBEN00 Bengaluru           True
+  SBEN01 Bengaluru           True
+  SBEN02 Bengaluru           True
+  SBEN03 Bengaluru           True
+  SBEN04 Bengaluru          False
+  SBEN05 Bengaluru          False
+  SBEN06 Bengaluru          False
+  SMUM00    Mumbai           True
+  SMUM01    Mumbai           True
+  SMUM02    Mumbai           True
+  SMUM03    Mumbai           True
+  SMUM04    Mumbai          False
+  SMUM05    Mumbai          False
+  SMUM06    Mumbai          False
+  SGUR00  Gurugram           True
+  SGUR01  Gurugram           True
+  SGUR02  Gurugram           True
+  SGUR03  Gurugram           True
+  SGUR04  Gurugram          False
+  SGUR05  Gurugram          False
+  SGUR06  Gurugram          False
+  SHYD00 Hyderabad           True
+  SHYD01 Hyderabad           True
+  SHYD02 Hyderabad           True
+  SHYD03 Hyderabad           True
+  SHYD04 Hyderabad          False
+  SHYD05 Hyderabad          False
+  SHYD06 Hyderabad          False
+
+--- raw.riders | shape: 240 rows x 2 cols ---
+Columns: ['rider_id', 'city']
+Null counts:
+rider_id    0
+city        0
+Exact full-row duplicates: 0
+Sample rows:
+rider_id      city
+ RBEN000 Bengaluru
+ RBEN001 Bengaluru
+ RBEN002 Bengaluru
+ RBEN003 Bengaluru
+ RBEN004 Bengaluru
+  Distinct 'city': {'Bengaluru': 60, 'Mumbai': 60, 'Gurugram': 60, 'Hyderabad': 60}
+
+--- raw.experiment_assignment | shape: 42,000 rows x 3 cols ---
+Columns: ['customer_id', 'experiment_group', 'assigned_at']
+Null counts:
+customer_id         0
+experiment_group    0
+assigned_at         0
+Exact full-row duplicates: 0
+Sample rows:
+customer_id experiment_group assigned_at
+    C000000          control  2026-09-28
+    C000001    free_delivery  2026-09-28
+    C000002    free_delivery  2026-09-28
+    C000003    free_delivery  2026-09-28
+    C000004          control  2026-09-28
+  Distinct 'experiment_group': {'free_delivery': 21098, 'control': 20902}
+  Distinct 'assigned_at': {'2026-09-28': 42000}
+
+--- raw.cost_rider_by_hour | shape: 24 rows x 2 cols ---
+Columns: ['hour', 'rider_cost_per_order']
+Null counts:
+hour                    0
+rider_cost_per_order    0
+Exact full-row duplicates: 0
+ALL rows:
+ hour  rider_cost_per_order
+    0                  58.0
+    1                  58.0
+    2                  58.0
+    3                  58.0
+    4                  42.0
+    5                  42.0
+    6                  34.0
+    7                  34.0
+    8                  34.0
+    9                  34.0
+   10                  34.0
+   11                  34.0
+   12                  34.0
+   13                  34.0
+   14                  34.0
+   15                  34.0
+   16                  34.0
+   17                  34.0
+   18                  34.0
+   19                  34.0
+   20                  34.0
+   21                  34.0
+   22                  42.0
+   23                  42.0
+
+--- raw.cost_sheet | shape: 1 rows x 4 cols ---
+Columns: ['gross_margin_on_goods', 'packaging_cost_per_order', 'night_store_cost_per_store_per_night_inr', 'notes']
+Null counts:
+gross_margin_on_goods                       0
+packaging_cost_per_order                    0
+night_store_cost_per_store_per_night_inr    0
+notes                                       0
+Exact full-row duplicates: 0
+ALL rows:
+ gross_margin_on_goods  packaging_cost_per_order  night_store_cost_per_store_per_night_inr                                                                                                                                                                                         notes
+                  0.22                       7.0                                    2300.0 Net revenue = 22% of (GMV - discount) + delivery fee. Night store cost applies to night-enabled stores for every night (00:00-04:00 IST) since launch, spread over that store-night's orders.
+
+======================================================================
+DEEP PROFILE: raw.orders
+======================================================================
+
+First 5 rows:
+order_id customer_id store_id rider_id       city           created_at source_system    status    gmv discount delivery_fee promo_code promised_minutes delivered_minutes is_test
+O0070731     C035633   SGUR06  RGUR039   Gurugram 2026-08-24T13:17:47Z    legacy_pos DELIVERED 675.72      0.0         15.0        NaN               10              13.0   False
+O0281663     C000552   SMUM04  RMUM037     mumbai  2026-11-10 18:02:19           app DELIVERED 491.49      0.0         15.0        NaN               10               9.0   False
+O0129039     C001505   SBEN04  RBEN045  Bengaluru  2026-09-22 07:25:16           app DELIVERED 953.03      0.0         15.0        NaN               10              10.0   False
+O0012332     C028320   SBEN02  RBEN015 bengaluru   2026-08-04 12:01:43           app DELIVERED 881.92      0.0         15.0        NaN               10               9.0   False
+O0007271     C016718   SBEN04  RBEN038  Bengaluru  2026-08-09 14:55:58           app DELIVERED 668.43      0.0         15.0        NaN               10               7.0   False
+
+Column summary (nulls, blanks, unique):
+  order_id                     | nulls=      0 | blanks=     0 | unique= 336,547
+  customer_id                  | nulls=      0 | blanks=     0 | unique=  40,403
+  store_id                     | nulls=      0 | blanks=     0 | unique=      28
+  rider_id                     | nulls=      0 | blanks=     0 | unique=     240
+  city                         | nulls=      0 | blanks=     0 | unique=      13
+  created_at                   | nulls=      0 | blanks=     0 | unique= 333,070
+  source_system                | nulls=      0 | blanks=     0 | unique=       2
+  status                       | nulls=      0 | blanks=     0 | unique=       3
+  gmv                          | nulls=      0 | blanks=     0 | unique= 105,242
+  discount                     | nulls=      0 | blanks=     0 | unique=   5,120
+  delivery_fee                 | nulls=      0 | blanks=     0 | unique=       3
+  promo_code                   | nulls=280,899 | blanks=     0 | unique=       2
+  promised_minutes             | nulls=      0 | blanks=     0 | unique=       2
+  delivered_minutes            | nulls= 18,921 | blanks=     0 | unique=      24
+  is_test                      | nulls=      0 | blanks=     0 | unique=       2
+
+Low-cardinality columns (unique <= 40):
+
+  [store_id]
+store_id
+SBEN01    17733
+SBEN00    17615
+SBEN03    17615
+SBEN02    17577
+SMUM01    16149
+SMUM02    16039
+SMUM03    15909
+SMUM00    15899
+SBEN06    14867
+SBEN04    14811
+SBEN05    14785
+SMUM06    13562
+SMUM04    13293
+SMUM05    13252
+SGUR02     9379
+SHYD01     9330
+SGUR01     9298
+SHYD02     9275
+SGUR00     9273
+SHYD03     9252
+SGUR03     9234
+SHYD00     9033
+SGUR04     8001
+SGUR06     7920
+SGUR05     7851
+SHYD05     7798
+SHYD06     7787
+SHYD04     7712
+
+  [city]
+city
+Bengaluru     80300
+Mumbai        72839
+Gurugram      42640
+Hyderabad     42111
+Bombay        15687
+mumbai        15577
+bengaluru     11624
+Bangalore     11578
+BLR           11501
+Gurgaon        9228
+gurugram       9088
+hyderabad      9041
+Hyd            9035
+
+  [source_system]
+source_system
+app           238025
+legacy_pos    102224
+
+  [status]
+status
+DELIVERED    321328
+REFUNDED      10128
+CANCELLED      8793
+
+  [delivery_fee]
+delivery_fee
+15.0    299102
+0.0      26806
+25.0     14341
+
+  [promo_code]
+promo_code
+NaN        280899
+SAVE15      53726
+NIGHT15      5624
+
+  [promised_minutes]
+promised_minutes
+10    307854
+15     32395
+
+  [delivered_minutes]
+delivered_minutes
+9.0     35136
+10.0    34259
+8.0     33323
+11.0    31365
+7.0     29423
+4.0     29079
+12.0    26241
+6.0     23431
+13.0    20668
+NaN     18921
+5.0     17774
+14.0    15175
+15.0    10366
+16.0     6746
+17.0     3866
+18.0     2219
+19.0     1185
+20.0      564
+21.0      305
+22.0      122
+23.0       46
+24.0       23
+25.0        8
+26.0        2
+27.0        2
+
+  [is_test]
+is_test
+False    339332
+True        917
+
+Timestamp-like columns: ['created_at']
+
+  Patterns in [created_at]:
+     238,025 | 9999-99-99 99:99:99                 | sample: 2026-11-10 18:02:19
+     102,224 | 9999-99-99T99:99:99Z                | sample: 2026-08-24T13:17:47Z
+
+  Cross-tab: source_system vs [created_at] pattern:
+created_at     9999-99-99 99:99:99  9999-99-99T99:99:99Z
+source_system                                           
+app                         238025                     0
+legacy_pos                       0                102224
+  Sample [created_at] per source_system:
+    app: ['2026-11-10 18:02:19', '2026-09-22 07:25:16', '2026-08-04 12:01:43']
+    legacy_pos: ['2026-08-24T13:17:47Z', '2026-11-18T16:38:54Z', '2026-10-21T12:39:11Z']
+
+Order ID columns: ['order_id']
+  [order_id] total rows in dup-ID groups: 7,404 | unique dup IDs: 3,702
+  [order_id] exact full-row duplicates inside dup IDs: 1,133
+  Sample duplicate rows for ['O0043043', 'O0209206', 'O0120949']:
+order_id customer_id store_id rider_id      city           created_at source_system    status    gmv discount delivery_fee promo_code promised_minutes delivered_minutes is_test
+O0043043     C014653   SGUR04  RGUR013  Gurugram  2026-08-21 16:59:37           app DELIVERED 406.46      0.0         15.0        NaN               10               8.0   False
+O0043043     C014653   SGUR04  RGUR013  Gurugram 2026-08-21T11:29:37Z    legacy_pos DELIVERED 406.46      0.0         15.0        NaN               10               8.0   False
+O0120949     C024853   SBEN06  RBEN045 Bengaluru 2026-09-17T03:54:06Z    legacy_pos DELIVERED 450.92      0.0         15.0        NaN               10               8.0   False
+O0120949     C024853   SBEN06  RBEN045 Bengaluru  2026-09-17 09:24:06           app DELIVERED 450.92      0.0         15.0        NaN               10               8.0   False
+O0209206     C038424   SMUM02  RMUM003    Mumbai  2026-10-16 15:17:33           app DELIVERED 665.42     75.0         15.0     SAVE15               10               8.0   False
+O0209206     C038424   SMUM02  RMUM003    Mumbai  2026-10-16 15:17:33           app DELIVERED 665.42     75.0         15.0     SAVE15               10               8.0   False
+  [order_id] '-R' suffix rows: 10,128
+  order_id customer_id store_id rider_id      city          created_at source_system   status     gmv discount delivery_fee promo_code promised_minutes delivered_minutes is_test
+O0306630-R     C006894   SMUM00  RMUM035    Mumbai 2026-11-19 17:30:18           app REFUNDED -369.65      0.0          0.0        NaN               10               NaN   False
+O0191471-R     C035442   SMUM02  RMUM028    Mumbai 2026-10-07 08:55:34           app REFUNDED -348.86      0.0          0.0        NaN               15               NaN   False
+O0161157-R     C032232   SMUM00  RMUM024    Mumbai 2026-10-04 01:51:18           app REFUNDED -545.61      0.0          0.0        NaN               10               NaN   False
+O0243036-R     C013872   SBEN06  RBEN037 Bengaluru 2026-10-27 03:52:17           app REFUNDED -561.78      0.0          0.0        NaN               10               NaN   False
+O0020136-R     C003951   SBEN05  RBEN054 Bengaluru 2026-08-14 04:13:30           app REFUNDED -226.51      0.0          0.0        NaN               10               NaN   False
+
+Status breakdown for duplicate-ID rows:
+status
+DELIVERED    6954
+REFUNDED      246
+CANCELLED     204
+
+Refund status rows: 10,128
+Sample refund rows:
+  order_id customer_id store_id rider_id      city          created_at source_system   status     gmv discount delivery_fee promo_code promised_minutes delivered_minutes is_test
+O0306630-R     C006894   SMUM00  RMUM035    Mumbai 2026-11-19 17:30:18           app REFUNDED -369.65      0.0          0.0        NaN               10               NaN   False
+O0191471-R     C035442   SMUM02  RMUM028    Mumbai 2026-10-07 08:55:34           app REFUNDED -348.86      0.0          0.0        NaN               15               NaN   False
+O0161157-R     C032232   SMUM00  RMUM024    Mumbai 2026-10-04 01:51:18           app REFUNDED -545.61      0.0          0.0        NaN               10               NaN   False
+O0243036-R     C013872   SBEN06  RBEN037 Bengaluru 2026-10-27 03:52:17           app REFUNDED -561.78      0.0          0.0        NaN               10               NaN   False
+O0020136-R     C003951   SBEN05  RBEN054 Bengaluru 2026-08-14 04:13:30           app REFUNDED -226.51      0.0          0.0        NaN               10               NaN   False
+  Refund order_id exact match in DELIVERED: 0 / 10,128
+  Refund order_id match after stripping '-R': 10,128 / 10,128
+  Refund rows vs source_system:
+source_system
+app           7132
+legacy_pos    2996
+
+Test/dummy/internal order scan:
+  [customer_id] matches=917 | top values: {'C_TEST_QA': 917}
+
+Cross-table key checks:
+  orders distinct customer_id: 40,403
+    customers distinct customer_id: 42,000 | orders missing in customers: 1
+    experiment_assignment distinct customer_id: 42,000 | unique rows: 42,000 | customers missing in exp: 0
+  orders distinct store_id: 28
+    stores distinct store_id: 28 | orders missing in stores: 0
+  orders distinct rider_id: 240
+
+Numeric-like columns check: ['gmv', 'discount', 'delivery_fee', 'promised_minutes', 'delivered_minutes']
+  gmv                          | min=-3166.67 | max=4088.4 | neg=10,128 | zero=0 | non_num=0
+  discount                     | min=0.0 | max=75.0 | neg=0 | zero=280,899 | non_num=0
+  delivery_fee                 | min=0.0 | max=25.0 | neg=0 | zero=26,806 | non_num=0
+  promised_minutes             | min=10 | max=15 | neg=0 | zero=0 | non_num=0
+  delivered_minutes            | min=4.0 | max=27.0 | neg=0 | zero=0 | non_num=0
+
+Null counts grouped by [status]:
+           order_id  customer_id  store_id  rider_id  city  created_at  source_system  status  gmv  discount  delivery_fee  promo_code  promised_minutes  delivered_minutes  is_test
+status                                                                                                                                                                              
+CANCELLED         0            0         0         0     0           0              0       0    0         0             0        7183                 0               8793        0
+DELIVERED         0            0         0         0     0           0              0       0    0         0             0      263588                 0                  0        0
+REFUNDED          0            0         0         0     0           0              0       0    0         0             0       10128                 0              10128        0
