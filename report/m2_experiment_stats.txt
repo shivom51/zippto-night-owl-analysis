@@ -1,0 +1,31 @@
+Q12 EXPERIMENT STATISTICAL & ECONOMIC ANALYSIS
+===========================================================================
+Sample sizes      : free_delivery=21,098 (50.23%), control=20,902 (49.77%)
+SRM (50/50 chi2)  : chi2=0.9147, p=0.3389 (PASS - No SRM)
+City balance chi2 : chi2=2.4062, p=0.4925 (PASS)
+Pre-launch A/A    : FD=3.4076 vs CTRL=3.4141 | Welch t=-0.2202, p=0.8257
+Post-launch Day   : FD=3.4539 vs CTRL=3.4213 (+0.95%) | Welch t=1.0912, p=0.2752
+
+PRIMARY OUTCOME — Post-launch Night Orders / Assigned User (ITT):
+  free_delivery   : 0.7467 (total=15,754, sd=1.6346)
+  control         : 0.6501 (total=13,589, sd=1.4579)
+  Abs difference  : +0.0966 orders/user (95% CI: [+0.0670, +0.1262])
+  Relative % lift : +14.85% (5000x Bootstrap 95% CI: [+10.21%, +19.88%])
+  Welch t-test    : t=6.3914, p=1.6610e-10
+  Mann-Whitney U  : U=222638186.5, p=1.6048e-02
+
+CONVERSION (% users placing >=1 night order):
+  free_delivery   : 21.53% (4,542 / 21,098)
+  control         : 21.18% (4,426 / 20,902)
+  Abs diff / lift : +0.35 pp (+1.67% rel) | z=0.8829, p=3.7728e-01
+
+UNIT ECONOMICS OF FREE DELIVERY (variable CM = net rev - rider - pack):
+  free_delivery   : Rs 37.26/order | Rs 27.82/assigned user | total Rs 586,969.16
+  control         : Rs 61.99/order | Rs 40.30/assigned user | total Rs 842,318.48
+  Diff / user     : Rs -12.48 | Welch t=-14.5739, p=5.5038e-48
+
+CITY-LEVEL NIGHT ORDERS / USER LIFT:
+  Bengaluru  : FD=0.7359 | CTRL=0.6646 | lift=+10.74% | p=5.6750e-03
+  Gurugram   : FD=0.7654 | CTRL=0.6280 | lift=+21.88% | p=1.4618e-04
+  Hyderabad  : FD=0.7124 | CTRL=0.6449 | lift=+10.47% | p=5.5766e-02
+  Mumbai     : FD=0.7681 | CTRL=0.6503 | lift=+18.12% | p=2.0505e-05

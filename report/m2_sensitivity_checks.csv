@@ -1,0 +1,7 @@
+check_name,value,notes
+Q6_Night_CM_Primary_56nights_896SN,-21.52,"Exact 16-week window (Sep 28-Nov 22), 0 zero-order store-nights"
+Q6_Night_CM_Sens_57nights_912SN,-22.78,"Includes 16 fake zero-order store-nights on Nov 23 (+Rs 36,800)"
+Q6_Night_CM_Sens_RefundMarginAdj,-24.36,Reverses 22% goods margin on refunded GMV
+Q6_Night_CM_Sens_FullRefundLoss,-34.44,Worst case: Zippto absorbs 100% of refunded GMV
+Q9_RefundRate_Night_WrongRefundTS,3.71,TRAP comparison using refund created_at instead of parent order
+Q9_RefundRate_Day_WrongRefundTS,1.66,TRAP comparison using refund created_at instead of parent order

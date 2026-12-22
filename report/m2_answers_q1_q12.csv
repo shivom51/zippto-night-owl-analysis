@@ -1,0 +1,13 @@
+question_id,question,answer,sql_summary
+Q1,Delivered orders after cleaning (all 16 weeks),"316,981",SELECT COUNT(*) FROM clean.orders_delivered;
+Q2,Net GMV (GMV minus refunds) by city since launch & rank,"#1 Bengaluru: Rs 32,123,771.74 | #2 Mumbai: Rs 29,164,027.49 | #3 Gurugram: Rs 17,017,372.66 | #4 Hyderabad: Rs 16,815,852.52",SUM(net_gmv) FROM clean.v_orders_enriched WHERE is_since_launch GROUP BY city
+Q3,Share of orders since launch that are night orders (%),"16.89% (29,343 / 173,726)",100.0 * COUNT(*) FILTER (WHERE is_night) / COUNT(*) on clean.v_orders_enriched WHERE is_since_launch
+Q4,Average order value (GMV) of night and day orders since launch,Night: Rs 475.08 | Day: Rs 575.30,AVG(gmv) GROUP BY is_night on clean.v_orders_enriched WHERE is_since_launch
+Q5,On-time % (delivered <= promised min) for night & day since launch,Night: 80.31% | Day: 66.58%,100.0 * COUNT(*) FILTER (WHERE is_on_time) / COUNT(*) GROUP BY is_night WHERE is_since_launch
+Q9,Refund rate (refunded GMV % of GMV) for night & day since launch,Night: 2.72% | Day: 1.81%,100.0 * SUM(refund_gmv_abs) / SUM(gmv) GROUP BY is_night (parent-order attributed)
+Q6,"Contribution margin per order (night vs day, since launch)",Night: Rs -21.52 | Day: Rs 97.17,Net rev (0.22*(GMV-disc)+del_fee) - rider - Rs 7 pack - store-nights*Rs 2300 / orders (896 store-nights)
+Q7,City with most negative contribution margin per night order,Hyderabad (Rs -52.14 / night order),SELECT * FROM clean.v_city_night_economics ORDER BY cm_per_order ASC LIMIT 1;
+Q8,Night repeat rate (% of night customers with >=2 night orders),"85.72% (7,687 / 8,968)",COUNT(*) FILTER (WHERE n_orders >= 2) / COUNT(*) over clean.v_orders_enriched WHERE is_since_launch AND is_night
+Q10,Duplicate order rows removed,"3,702 (incl. 17 test overlaps; 3,685 non-test only)",clean.dq_audit metric = 'raw_duplicate_order_id_rows_removed_Q10'
+Q11,Raw rows with timestamps stamped in UTC,"102,224 (legacy_pos; 101,970 non-test)",clean.dq_audit metric = 'raw_utc_stamped_rows_Q11'
+Q12,Night orders/assigned user (free_delivery vs control) & % lift,free_delivery: 0.7467 | control: 0.6501 | Lift: +14.85%,"ITT across all 42,000 rows of clean.experiment_assignment LEFT JOIN post-launch night orders"
