@@ -1,0 +1,10 @@
+pandas
+numpy
+sqlalchemy
+psycopg2-binary
+python-dotenv
+scipy
+statsmodels
+matplotlib
+seaborn
+streamlit
