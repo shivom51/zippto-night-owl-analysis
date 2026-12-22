@@ -1,0 +1,5 @@
+city,actual_orders,store_nights_4stores,s0_actual_cm,ctrl_var_cm_per_ord,est_all_ctrl_orders,s1_all_ctrl_fee25_cm,s2_fee25_2stores_if_retained
+Gurugram,5239,224,-265379.95,61.08,4727,-226502.28,31097.72
+Hyderabad,5061,224,-263896.17,63.28,4809,-210871.1,46728.9
+Mumbai,8973,224,-84421.58,61.93,8220,-6085.75,251514.25
+Bengaluru,10070,224,-17815.72,61.83,9552,75430.2,333030.2

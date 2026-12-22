@@ -1,0 +1,5 @@
+segment,is_on_time,orders,refund_order_pct,refund_gmv_pct,avg_refund_severity_pct
+Day,False,48247,2.92,1.79,60.3
+Day,True,96136,3.03,1.82,60.3
+Night,False,5777,4.4,2.74,59.7
+Night,True,23566,4.68,2.71,59.1
