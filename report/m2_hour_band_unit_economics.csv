@@ -1,0 +1,4 @@
+band_order,hour_band,orders,order_share_pct,avg_gmv,avg_discount,avg_goods_margin_22pct,avg_delivery_fee,avg_net_revenue,avg_rider_cost,avg_packaging_cost,avg_night_store_cost,cm_per_order,total_cm,on_time_pct,refund_gmv_pct
+1,00-04 Night,29343,16.89,475.08,10.84,102.13,11.58,113.71,58.0,7.0,70.23,-21.52,-631513.43,80.31,2.72
+3,06-22 Day Core,129727,74.67,575.28,11.73,123.98,15.0,138.98,34.0,7.0,0.0,97.98,12710941.25,66.5,1.81
+4,22-24 Late Evening,14656,8.44,575.48,11.74,124.02,15.0,139.02,42.0,7.0,0.0,90.02,1319372.51,67.34,1.85

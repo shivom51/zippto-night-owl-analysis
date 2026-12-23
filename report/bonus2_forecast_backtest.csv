@@ -1,0 +1,4 @@
+model,test_MAE_ord_per_day,test_RMSE,test_MAPE_pct
+Seasonal Naive (Last Week Same DOW),19.36,27.33,3.91
+OLS Linear Trend + Day-of-Week,23.6,26.7,4.61
+Mean + Day-of-Week Seasonality,23.4,29.34,4.76

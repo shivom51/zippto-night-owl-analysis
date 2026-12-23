@@ -1,0 +1,10 @@
+metric,unit,free_delivery,control,abs_diff,ci_95_low,ci_95_high,rel_lift_pct,p_value,significant_5pct,method
+"Buyer Conversion (>=1 night order, ITT)",% of assigned users,21.5281,21.175,0.3531,-0.4307,1.1369,1.67,0.3772794577213896,False,Two-proportion z-test (unpooled CI)
+Frequency: Night Orders / Assigned User (ITT),orders / user,0.7467,0.6501,0.0966,0.067,0.1262,14.85,1.6609750493178342e-10,True,Welch t-test
+Orders / Active Night Buyer (secondary*),orders / buyer,3.4685,3.0703,0.3982,0.3291,0.4674,12.97,2.171146144308199e-29,True,Welch t-test (*conditional on buying)
+Night AOV (Cluster-Robust by User),INR / night order,475.54,474.54,0.99,-4.21,6.19,0.21,0.7081192214413168,False,Delta-method user-clustered ratio
+Night AOV (Naive Order-Level Check),INR / night order,475.54,474.54,0.99,-4.19,6.18,0.21,0.7071809123366546,False,Welch t-test (ignores clustering)
+Night GMV / Assigned User (ITT),INR / user,355.09,308.51,46.57,32.03,61.11,15.1,3.4732845146968095e-10,True,Welch t-test
+Variable CM / Assigned User (ITT),INR / user,27.82,40.3,-12.48,-14.16,-10.8,-30.96,5.502783936402812e-48,True,Welch t-test
+Variable CM / Night Order (Cluster-Robust),INR / night order,37.26,61.99,-24.73,-25.87,-23.59,-39.89,0.0,True,Delta-method user-clustered ratio
+Post-Launch Day Orders / User (ITT),orders / user,3.4539,3.4213,0.0326,-0.026,0.0912,0.95,0.2751700305902763,False,Welch t-test

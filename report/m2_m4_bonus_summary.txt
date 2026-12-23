@@ -1,0 +1,95 @@
+==============================================================================
+1. M2 UNIT ECONOMICS BY HOUR BAND (SINCE LAUNCH, W9-W16)
+==============================================================================
+ band_order          hour_band  orders  order_share_pct  avg_gmv  avg_discount  avg_goods_margin_22pct  avg_delivery_fee  avg_net_revenue  avg_rider_cost  avg_packaging_cost  avg_night_store_cost  cm_per_order    total_cm  on_time_pct  refund_gmv_pct
+          1        00-04 Night   29343            16.89   475.08         10.84                  102.13             11.58           113.71            58.0                 7.0                 70.23        -21.52  -631513.43        80.31            2.72
+          3     06-22 Day Core  129727            74.67   575.28         11.73                  123.98             15.00           138.98            34.0                 7.0                  0.00         97.98 12710941.25        66.50            1.81
+          4 22-24 Late Evening   14656             8.44   575.48         11.74                  124.02             15.00           139.02            42.0                 7.0                  0.00         90.02  1319372.51        67.34            1.85
+
+City x Hour Band CM per Order (INR):
+hour_band  00-04 Night  06-22 Day Core  22-24 Late Evening
+city                                                      
+Bengaluru        -1.77           97.91               88.85
+Gurugram        -50.65           98.46               90.26
+Hyderabad       -52.14           97.78               91.37
+Mumbai           -9.41           97.91               90.41
+
+==============================================================================
+2A. M4 FULL RANDOMISATION & BALANCE CHECKS (n = 42,000)
+==============================================================================
+SRM (50/50)           : FD=21,098 vs CTRL=20,902 | chi2=0.9147, p=0.3389
+City balance          : chi2=2.4062, p=0.4925
+Signup date (days)    : FD=201.3828 vs CTRL=198.4312 | diff=+2.9516 [+0.7419, +5.1614] | p=0.0088
+Pre-launch orders/user: FD=3.4076 vs CTRL=3.4141 | diff=-0.0065 [-0.0648, +0.0517] | p=0.8257
+Pre-launch GMV/user   : FD=1961.7794 vs CTRL=1972.9106 | diff=-11.1312 [-46.1879, +23.9255] | p=0.5337
+Pre-launch AOV (Rs)   : FD=575.71 vs CTRL=577.87 | diff=-2.16 [-5.00, +0.69] | p=0.1379
+Pre-launch Ref Ord %  : FD=3.05% vs CTRL=2.99% | diff=+0.06 pp | p=0.5186
+
+==============================================================================
+2B. M4 COMPLETE EXPERIMENT SCORECARD (WITH 95% CIs & SIGNIFICANCE)
+==============================================================================
+                                       metric                unit  free_delivery  control  abs_diff  ci_95_low  ci_95_high  rel_lift_pct      p_value  significant_5pct                                method
+      Buyer Conversion (>=1 night order, ITT) % of assigned users        21.5281  21.1750    0.3531    -0.4307      1.1369          1.67 3.772795e-01             False   Two-proportion z-test (unpooled CI)
+Frequency: Night Orders / Assigned User (ITT)       orders / user         0.7467   0.6501    0.0966     0.0670      0.1262         14.85 1.660975e-10              True                          Welch t-test
+     Orders / Active Night Buyer (secondary*)      orders / buyer         3.4685   3.0703    0.3982     0.3291      0.4674         12.97 2.171146e-29              True Welch t-test (*conditional on buying)
+           Night AOV (Cluster-Robust by User)   INR / night order       475.5400 474.5400    0.9900    -4.2100      6.1900          0.21 7.081192e-01             False     Delta-method user-clustered ratio
+          Night AOV (Naive Order-Level Check)   INR / night order       475.5400 474.5400    0.9900    -4.1900      6.1800          0.21 7.071809e-01             False     Welch t-test (ignores clustering)
+              Night GMV / Assigned User (ITT)          INR / user       355.0900 308.5100   46.5700    32.0300     61.1100         15.10 3.473285e-10              True                          Welch t-test
+            Variable CM / Assigned User (ITT)          INR / user        27.8200  40.3000  -12.4800   -14.1600    -10.8000        -30.96 5.502784e-48              True                          Welch t-test
+   Variable CM / Night Order (Cluster-Robust)   INR / night order        37.2600  61.9900  -24.7300   -25.8700    -23.5900        -39.89 0.000000e+00              True     Delta-method user-clustered ratio
+          Post-Launch Day Orders / User (ITT)       orders / user         3.4539   3.4213    0.0326    -0.0260      0.0912          0.95 2.751700e-01             False                          Welch t-test
+
+==============================================================================
+2C. M4 NOVELTY EFFECT CHECK (WEEK-BY-WEEK W9-W16, ITT)
+==============================================================================
+ week_num  fd_orders_per_user  ctrl_orders_per_user  abs_diff  ci_95_low  ci_95_high  rel_lift_pct  rel_lift_ci_lo  rel_lift_ci_hi      p_value  fd_var_cm_per_user  ctrl_var_cm_per_user  cm_diff_per_user   cm_p_value
+        9              0.1084                0.0794    0.0290     0.0222      0.0358         36.57           28.02           45.13 5.607616e-17                3.97                  4.74             -0.77 5.581560e-04
+       10              0.1003                0.0789    0.0214     0.0149      0.0280         27.19           18.90           35.48 1.307087e-10                3.84                  5.01             -1.18 1.324490e-07
+       11              0.0954                0.0851    0.0103     0.0037      0.0169         12.05            4.29           19.80 2.333478e-03                3.51                  5.26             -1.76 1.350702e-15
+       12              0.0904                0.0790    0.0114     0.0051      0.0177         14.42            6.47           22.38 3.788448e-04                3.37                  4.87             -1.50 1.931767e-12
+       13              0.0883                0.0801    0.0082     0.0019      0.0145         10.19            2.31           18.07 1.123253e-02                3.31                  4.96             -1.65 3.204065e-14
+       14              0.0917                0.0815    0.0102     0.0038      0.0166         12.51            4.68           20.34 1.745213e-03                3.47                  5.10             -1.63 1.389571e-13
+       15              0.0880                0.0819    0.0061    -0.0003      0.0125          7.47           -0.37           15.31 6.195433e-02                3.22                  5.05             -1.83 2.328399e-17
+       16              0.0842                0.0843   -0.0000    -0.0063      0.0063         -0.03           -7.50            7.44 9.939563e-01                3.14                  5.31             -2.17 1.547367e-23
+
+Linear trend in % lift (W9->W16): slope=-4.26 pp/week, R2=0.814, p=0.0022
+Early (W9-W10) abs diff: +0.0505 (+31.90%) | Late (W15-W16) abs diff: +0.0061 (+3.67%)
+Late - Early DiD (user-level): -0.0444 orders/user [95% CI: -0.0558, -0.0330], t=-7.6327, p=2.3479e-14
+
+==============================================================================
+3. BONUS 1: DO NIGHT USERS ORDER MORE DURING THE DAY TOO?
+==============================================================================
+Naive Post-Launch Day Orders : NightBuyers=3.4391 vs Non=3.4373 | diff=+0.0018 (+0.05%), p=0.9602
+Pre-Launch Day Orders (base) : NightBuyers=3.4539 vs Non=3.3991 | diff=+0.0548 (+1.61%), p=0.1302
+DiD Change (Post - Pre Day)  : NightBuyers=-0.0148 vs Non=+0.0382 | DiD=-0.0530 [-0.1141, +0.0081], p=0.0889
+Experimental Causal Check    : FD day chg=+0.0464 vs CTRL=+0.0072 | DiD=+0.0392 [-0.0109, +0.0893], p=0.1252
+
+Dose-response by Night Order Frequency:
+    night_bucket  users  pre_day_avg  post_day_avg  day_change_avg
+   0 (Non-night)  33032       3.3991        3.4373          0.0382
+   1 night order   1281       3.3396        3.4254          0.0859
+2-4 night orders   5716       3.4850        3.4419         -0.0430
+ 5+ night orders   1971       3.4384        3.4399          0.0015
+
+==============================================================================
+4. BONUS 2: 4-WEEK NIGHT DEMAND FORECAST (W17-W20: 23 NOV - 20 DEC 2026)
+==============================================================================
+Backtest (Train W9-W14 = 42d, Test W15-W16 = 14d):
+                              model  test_MAE_ord_per_day  test_RMSE  test_MAPE_pct
+Seasonal Naive (Last Week Same DOW)                 19.36      27.33           3.91
+     OLS Linear Trend + Day-of-Week                 23.60      26.70           4.61
+     Mean + Day-of-Week Seasonality                 23.40      29.34           4.76
+
+Selected Forecast Model: Seasonal Naive (Last Week Same DOW) (W16 repeat; weekly diff std = 114.5, OLS slope = -1.05 ord/day)
+
+Weekly Forecast (W17-W20):
+ week_num week_start   week_end  forecast_orders  pi_95_low_wk  pi_95_high_wk  ols_trend_orders
+       17 2026-11-23 2026-11-29           3538.0        3258.0         3818.0            3436.0
+       18 2026-11-30 2026-12-06           3538.0        3142.0         3934.0            3384.0
+       19 2026-12-07 2026-12-13           3538.0        3053.0         4023.0            3332.0
+       20 2026-12-14 2026-12-20           3538.0        2978.0         4098.0            3281.0
+
+4-Week Total Forecast: 14,152 night orders (fixed store cost = Rs 1,030,400)
+Projected 4-wk Night CM (S0 blended @ Rs 48.71 varCM)           : Rs -341,061
+Projected 4-wk Night CM (S1 conservative, 93.1% vol @ Rs 61.99) : Rs -214,098
+Projected 4-wk Night CM (S1 W16 steady-state, 100% vol @ Rs 61.99): Rs -153,184

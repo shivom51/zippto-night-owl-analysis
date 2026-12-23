@@ -1,0 +1,5 @@
+night_bucket,users,pre_day_avg,post_day_avg,day_change_avg
+0 (Non-night),33032,3.3991,3.4373,0.0382
+1 night order,1281,3.3396,3.4254,0.0859
+2-4 night orders,5716,3.485,3.4419,-0.043
+5+ night orders,1971,3.4384,3.4399,0.0015
