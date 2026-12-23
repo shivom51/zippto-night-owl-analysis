@@ -2,6 +2,25 @@
 
 End-to-end analytics pipeline evaluating Zippto's **Night Owl (00:00–03:59 IST)** launch across 16 weeks (3 Aug – 22 Nov 2026), built with **PostgreSQL 19, Python, SQL, Streamlit, and Power BI**.
 
+## Live Links & Deliverables
+
+| Deliverable | Link |
+| :--- | :--- |
+| **Live Interactive Dashboard (Streamlit)** | https://zippto-night-owl-shivom.streamlit.app |
+| **Full Analysis Report PDF** *(incl. 1-Page CFO Memo on Page 2)* | [report/Zippto_Night_Owl_Report.pdf](report/Zippto_Night_Owl_Report.pdf) |
+| **Standalone 1-Page CFO Decision Memo** | [report/Zippto_Night_Owl_CFO_Memo_1Page.pdf](report/Zippto_Night_Owl_CFO_Memo_1Page.pdf) |
+| **Official Q1–Q12 Answer Table & SQL** | [report/answer_table.md](report/answer_table.md) · [sql/01_clean_m1.sql](sql/01_clean_m1.sql) · [sql/02_metrics_m2.sql](sql/02_metrics_m2.sql) |
+| **AI Judgment Log (M7)** | [report/ai_judgment.md](report/ai_judgment.md) |
+
+## Executive Verdict: **FIX** *(Do Not Scale As-Is, Do Not Kill)*
+
+- **Data Quality (M1):** Cleaned **340,249** raw rows into **316,981** delivered orders (`102,224` UTC→IST fixes, `3,702` duplicate IDs removed, `102,359` city spelling fixes, `900` unique test orders excluded, `10,005` refunds attributed to parent orders).
+- **Unit Economics (M2):** Night orders lose **−₹21.52/order** (**−₹6.32L** over 8 weeks) vs Day **+₹97.17/order**. Under Control-rate demand at the ₹25 fee, **Bengaluru** is profitable (`+₹75,430`), **Mumbai** is near breakeven (`−₹6,086`), and **Gurugram / Hyderabad** drive 100%+ of the loss.
+- **Experiment & Novelty Decay (M4, n = 42,000):** Free delivery raised 8-week order frequency by **+14.85%** (`p = 1.66e-10`) with zero effect on conversion (`p = 0.38`) or AOV (`p = 0.71`), cutting var. CM by **−₹12.48/user**. Weekly lift decayed from **+36.57% (W9)** to **−0.03% (W16, p = 0.994)** while margin burn nearly tripled.
+- **Turnaround Plan:** Restore ₹25 night fee everywhere and pilot 4→2 hub stores in HYD & GUR (pause if retention <87%). 8-week Night CM swings from **S0 −₹6,31,513** → **S1 −₹3,68,029** → **S2 +₹69,344** (pause HYD/GUR floor) → **S3 +₹1,47,171** (upper bound, 100% hub retention).
+- **Bonus 1–3:** No daytime spillover (**DiD −0.0530, p = 0.0889**); W17–W20 forecast **14,152** orders (Seasonal Naive, **MAPE 3.91%**); **Ask the Data** chat deployed in Dashboard Tab 6 (zero-API deterministic engine over verified CSVs).
+- **Cloud Architecture Note:** Live Streamlit dashboard runs on zero-PII PostgreSQL-exported aggregated CSVs in `dashboard/data/` (~115 KB total), requiring no database credentials or login.
+
 > **Verdict: FIX — Do Not Scale As-Is, Do Not Kill.**  
 > Night Owl created purely incremental demand (+21.1% weekly order jump at launch, 85.7% repeat rate), but lost **₹6.32L over 8 weeks (−₹21.52/order)**. Restoring the ₹25 night fee and right-sizing Gurugram & Hyderabad turns Night Owl profitable.
 

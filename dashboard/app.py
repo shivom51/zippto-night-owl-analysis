@@ -489,19 +489,33 @@ tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs([
 # TAB 1: EXECUTIVE OVERVIEW
 # ==================================================================
 with tab1:
-    c1, c2, c3, c4, c5 = st.columns(5)
-    c1.metric("Delivered Orders", f"{total_ord:,}", f"W{wk_range[0]}–W{wk_range[1]}")
-    c2.metric("Net GMV", f"₹{net_gmv / 1e7:.2f} Cr", f"{len(sel_cities)} cities")
-    c3.metric("Night Share", f"{night_share:.2f}%", f"{n_ord:,} night orders")
+    is_full_launch = (
+        (len(sel_cities) == len(all_cities))
+        and (wk_range == (9, 16))
+        and ("00-04 Night" in sel_bands)
+    )
+    c1, c2, c3, c4, c5, c6 = st.columns(6)
+    c1.metric("Delivered Orders", f"{total_ord:,}", f"W{wk_range[0]}–W{wk_range[1]}", delta_color="off")
+    c2.metric("Net GMV", f"₹{net_gmv / 1e7:.2f} Cr", f"{len(sel_cities)} cities", delta_color="off")
+    c3.metric("Night Share", f"{night_share:.2f}%", f"{n_ord:,} night ord.", delta_color="off")
     c4.metric(
-        "Night CM / Order",
-        fmt_inr(n_cm_ord) if n_ord else "N/A",
-        f"Total: {fmt_lakhs(n_cm_tot)}" if n_ord else "No night orders",
+        "Repeat Rate",
+        "85.72%" if is_full_launch else "85.72%*",
+        "7,687 / 8,968 (2+)" if is_full_launch else "All-city W9–W16 (Q8)",
+        delta_color="off",
+        help="Q8 overall post-launch repeat rate: 7,687 of 8,968 unique night buyers placed 2+ night orders (W9–W16, all 4 cities).",
     )
     c5.metric(
-        "Day CM / Order",
+        "Night CM / Ord",
+        fmt_inr(n_cm_ord) if n_ord else "N/A",
+        f"Total: {fmt_lakhs(n_cm_tot)}" if n_ord else "No night orders",
+        delta_color="off",
+    )
+    c6.metric(
+        "Day CM / Ord",
         fmt_inr(d_cm_ord) if d_ord else "N/A",
         f"Total: {fmt_lakhs(d_cm_tot)}" if d_ord else "No day orders",
+        delta_color="off",
     )
 
     st.caption(
@@ -761,10 +775,10 @@ with tab2:
         sim_tot = sim_df["Sim. 8-Wk CM (₹)"].sum()
         s0_tot = sim_df["S0 Actual CM (₹)"].sum()
         m1, m2, m3, m4 = st.columns(4)
-        m1.metric("Simulated 8-Wk Night CM", fmt_inr(sim_tot, 0), f"{fmt_lakhs(sim_tot - s0_tot)} vs S0")
-        m2.metric("Annualized Run-Rate", f"{fmt_lakhs(sim_tot * 52 / 8)}/yr", "vs −₹41.0L/yr S0")
-        m3.metric("Active Night Stores", int(sim_df["Stores"].sum()), f"Fixed: {fmt_lakhs(sim_df['Fixed Cost (₹)'].sum())}")
-        m4.metric("Est. Night Orders", f"{int(sim_df['Est. Orders'].sum()):,}", "56 nights")
+        m1.metric("Simulated 8-Wk Night CM", fmt_inr(sim_tot, 0), f"{fmt_lakhs(sim_tot - s0_tot)} vs S0", delta_color="off")
+        m2.metric("Annualized Run-Rate", f"{fmt_lakhs(sim_tot * 52 / 8)}/yr", "vs −₹41.0L/yr S0", delta_color="off")
+        m3.metric("Active Night Stores", int(sim_df["Stores"].sum()), f"Fixed: {fmt_lakhs(sim_df['Fixed Cost (₹)'].sum())}", delta_color="off")
+        m4.metric("Est. Night Orders", f"{int(sim_df['Est. Orders'].sum()):,}", "56 nights", delta_color="off")
         st.dataframe(sim_df, hide_index=True)
 
         st.caption(
@@ -894,10 +908,10 @@ with tab4:
 
     _, p_srm = stats.chisquare([n_fd, n_ct]) if (n_fd + n_ct) > 0 else (0.0, 1.0)
     k1, k2, k3, k4 = st.columns(4)
-    k1.metric("Users (FD / CTRL)", f"{n_fd:,} / {n_ct:,}", f"SRM p = {p_srm:.3f}")
-    k2.metric("Orders / User Lift", f"{(100.0 * ord_diff / ord_ct) if ord_ct else 0:+.2f}%", f"p = {fmt_p(ord_p)}")
-    k3.metric("Buyer Conversion Δ", f"{conv_diff:+.2f} pp", f"p = {fmt_p(conv_p)} (N.S.)" if conv_p >= 0.05 else f"p = {fmt_p(conv_p)}")
-    k4.metric("Var. CM / User Δ", fmt_inr(cm_diff), f"p = {fmt_p(cm_p)}")
+    k1.metric("Users (FD / CTRL)", f"{n_fd:,} / {n_ct:,}", f"SRM p = {p_srm:.3f}", delta_color="off")
+    k2.metric("Orders / User Lift", f"{(100.0 * ord_diff / ord_ct) if ord_ct else 0:+.2f}%", f"p = {fmt_p(ord_p)}", delta_color="off")
+    k3.metric("Buyer Conversion Δ", f"{conv_diff:+.2f} pp", f"p = {fmt_p(conv_p)} (N.S.)" if conv_p >= 0.05 else f"p = {fmt_p(conv_p)}", delta_color="off")
+    k4.metric("Var. CM / User Δ", fmt_inr(cm_diff), f"p = {fmt_p(cm_p)}", delta_color="off")
 
     fig, axes = plt.subplots(1, 3, figsize=(11.2, 3.6))
     a_fd = 1.0 if "Control Only" not in exp_focus else 0.25
@@ -986,9 +1000,9 @@ with tab5:
     b1 = data["b1"]
     if not b1.empty:
         bc1, bc2, bc3 = st.columns(3)
-        bc1.metric("Naive Post-Launch Day Diff", "+0.0018", "3.4391 vs 3.4373 (p = 0.9602)")
-        bc2.metric("DiD (Adj. for W1–W8 Pre)", "−0.0530", "95% CI [−0.114, +0.008] (p = 0.0889 N.S.)")
-        bc3.metric("RCT Day-Order Δ (FD vs CTRL)", "+0.0392", "p = 0.1252 (N.S.)")
+        bc1.metric("Naive Post-Launch Day Diff", "+0.0018", "3.4391 vs 3.4373 (p = 0.9602)", delta_color="off")
+        bc2.metric("DiD (Adj. for W1–W8 Pre)", "−0.0530", "95% CI [−0.114, +0.008] (p = 0.0889 N.S.)", delta_color="off")
+        bc3.metric("RCT Day-Order Δ (FD vs CTRL)", "+0.0392", "p = 0.1252 (N.S.)", delta_color="off")
 
         fig, ax = plt.subplots(figsize=(8.6, 3.6))
         x = np.arange(len(b1))
