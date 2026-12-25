@@ -11,6 +11,9 @@ End-to-end analytics pipeline evaluating Zippto's **Night Owl (00:00–03:59 IST
 | **Standalone 1-Page CFO Decision Memo** | [report/Zippto_Night_Owl_CFO_Memo_1Page.pdf](report/Zippto_Night_Owl_CFO_Memo_1Page.pdf) |
 | **Official Q1–Q12 Answer Table & SQL** | [report/answer_table.md](report/answer_table.md) · [sql/01_clean_m1.sql](sql/01_clean_m1.sql) · [sql/02_metrics_m2.sql](sql/02_metrics_m2.sql) |
 | **AI Judgment Log (M7)** | [report/ai_judgment.md](report/ai_judgment.md) |
+| **Reconciliation Check Script (23 Assertions)** | [scripts/verify_submission.py](scripts/verify_submission.py) |
+
+![Zippto Night Owl Live Dashboard](dashboard/screenshots/01_overview.png)
 
 ## Executive Verdict: **FIX** *(Do Not Scale As-Is, Do Not Kill)*
 
@@ -40,7 +43,7 @@ End-to-end analytics pipeline evaluating Zippto's **Night Owl (00:00–03:59 IST
 | A/B Test: Free Delivery (n = 42,000) | **+14.85% lift** | `0.7467` vs `0.6501` ord/user (`p = 1.66e-10`), but conversion flat (`p = 0.38`) & var CM/user **−₹12.48** (`p = 5.5e-48`) |
 
 Full answers with exact SQL queries: [`report/answer_table.md`](report/answer_table.md)  
-1-page leadership recommendation: [`report/executive_memo.md`](report/executive_memo.md)
+1-page leadership memo: [`report/executive_memo.md`](report/executive_memo.md) · 1-page CFO memo PDF: [`report/Zippto_Night_Owl_CFO_Memo_1Page.pdf`](report/Zippto_Night_Owl_CFO_Memo_1Page.pdf)
 
 ---
 
@@ -58,6 +61,30 @@ Full answers with exact SQL queries: [`report/answer_table.md`](report/answer_ta
 |---|---|
 | ![Hourly Profile](report/charts/05_hourly_demand_and_refund_rate.png) | ![Scenarios](report/charts/06_profit_turnaround_scenarios.png) |
 
+| Hour-Band Unit Economics | Experiment Weekly Novelty Decay |
+|---|---|
+| ![Hour-Band Economics](report/charts/07_hour_band_unit_economics.png) | ![Novelty Decay](report/charts/08_experiment_novelty_weekly.png) |
+
+| Bonus 1: Day-Spillover DiD | Bonus 2: W17–W20 Demand Forecast |
+|---|---|
+| ![Day Spillover DiD](report/charts/09_bonus_day_spillover_did.png) | ![Demand Forecast](report/charts/10_bonus_demand_forecast.png) |
+
+---
+
+## Live Dashboard Tours (6 Tabs)
+
+| Tab 2: Unit Economics & Simulator | Tab 3: Operations & Refunds |
+|---|---|
+| ![Unit Economics & Simulator](dashboard/screenshots/02_unit_economics.png) | ![Ops & Refunds](dashboard/screenshots/03_ops_refunds.png) |
+
+| Tab 4: A/B Test & Novelty Decay | Tab 5: Bonus Spillover & Forecast |
+|---|---|
+| ![A/B Test Audit](dashboard/screenshots/04_ab_test_audit.png) | ![Bonus Spillover & Forecast](dashboard/screenshots/05_bonus_spillover_forecast.png) |
+
+| Tab 6: Ask the Data (Zero-API Deterministic Chat) |
+|---|
+| ![Ask the Data](dashboard/screenshots/06_ask_the_data.png) |
+
 ---
 
 ## Data Quality Traps Resolved
@@ -70,18 +97,33 @@ Full answers with exact SQL queries: [`report/answer_table.md`](report/answer_ta
 
 ---
 
+## Verify Numbers
+
+Run the automated reconciliation script against the dashboard CSVs, bonus forecast, and required deliverables (23 assertions covering Q1–Q12 counts, KPIs, store-night fixed costs, CM/order, A/B counts, forecast totals, and file existence):
+
+```powershell
+python scripts/verify_submission.py
+```
+
+---
+
 ## Repository Structure
 
 ```text
 zippto-night-owl-analysis/
 ├── dashboard/
-│   ├── app.py                        # Live Streamlit dashboard (PostgreSQL clean schema)
-│   └── screenshots/                  # Dashboard captures
+│   ├── app.py                        # 6-tab cloud-ready Streamlit dashboard (zero-PII CSVs)
+│   ├── requirements.txt              # Cloud dependencies (streamlit>=1.52.0)
+│   ├── data/                         # 6 PostgreSQL-exported aggregated CSVs (~115 KB, zero PII)
+│   └── screenshots/                  # 6 live dashboard captures (01_overview – 06_ask_the_data)
 ├── report/
-│   ├── answer_table.md               # Official Q1–Q12 answers & SQL queries
-│   ├── executive_memo.md             # CEO recommendation & 30-60-90 day plan
-│   ├── charts/                       # 6 high-res (300 DPI) PNG charts
-│   └── *.csv / *.txt                 # DQ audit, unit economics, scenarios & stats outputs
+│   ├── Zippto_Night_Owl_Report.pdf           # Full analysis report (incl. 1-page CFO memo on P2)
+│   ├── Zippto_Night_Owl_CFO_Memo_1Page.pdf   # Standalone 1-page CFO decision memo
+│   ├── answer_table.md                       # Official Q1–Q12 answers & SQL queries
+│   ├── executive_memo.md                     # Leadership recommendation & 30-60-90 day plan
+│   ├── ai_judgment.md                        # M7 AI judgment log
+│   ├── charts/                               # 10 high-res PNG charts (01–10)
+│   └── *.csv / *.txt                         # DQ audit, unit economics, M4 novelty, Bonus 1–2 & stats
 ├── scripts/
 │   ├── load_raw_to_pg.py             # Raw CSV/JSON ingestion into PostgreSQL `raw` schema
 │   ├── profile_raw.py                # Schema & dirty-data profiling
@@ -89,7 +131,11 @@ zippto-night-owl-analysis/
 │   ├── check_edge_cases_m2.py        # Spillover, store-night grid & promo checks
 │   ├── run_m2_analysis.py            # Runs M2 views, Q1–Q12, sensitivity & A/B stats
 │   ├── run_m3_charts_and_deepdive.py # SLA/refund deep-dives, turnaround scenarios & charts
-│   └── export_powerbi_csvs.py        # Star-schema CSV exports for Power BI Desktop
+│   ├── run_rubric_updates.py         # M4 novelty decay, hour-band economics & Bonus 1–2 runs
+│   ├── export_powerbi_csvs.py        # Star-schema CSV exports for Power BI Desktop
+│   ├── export_dashboard_data.py      # Exports zero-PII aggregated CSVs for Streamlit Cloud
+│   ├── build_report_pdfs.py          # Generates full report & 1-page CFO memo PDFs
+│   └── verify_submission.py          # 23 automated reconciliation & deliverable assertions
 ├── sql/
 │   ├── 01_clean_m1.sql               # Typing, UTC→IST, city fix, dedup, clean tables & audit
 │   └── 02_metrics_m2.sql             # Analytical views (`v_orders_enriched`, `v_store_nights`, etc.)
@@ -101,6 +147,16 @@ zippto-night-owl-analysis/
 
 ## How to Reproduce
 
+### Option A: Launch Live Dashboard Only *(no PostgreSQL required)*
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r dashboard/requirements.txt
+python scripts/verify_submission.py
+streamlit run dashboard/app.py
+```
+
+### Option B: Full PostgreSQL Pipeline End-to-End
 1. **Setup environment & database:**
    ```powershell
    python -m venv .venv
@@ -115,10 +171,9 @@ zippto-night-owl-analysis/
    python scripts/run_m1_cleaning.py
    python scripts/run_m2_analysis.py
    python scripts/run_m3_charts_and_deepdive.py
+   python scripts/run_rubric_updates.py
    python scripts/export_powerbi_csvs.py
-   ```
-
-3. **Launch interactive dashboard:**
-   ```powershell
-   streamlit run dashboard/app.py
+   python scripts/export_dashboard_data.py
+   python scripts/build_report_pdfs.py
+   python scripts/verify_submission.py
    ```
